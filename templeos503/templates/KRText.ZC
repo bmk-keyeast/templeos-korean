@@ -9,7 +9,7 @@ public U0 TextCharKR(CTask *task, I64 x, I64 y, I64 attr, I64 glyph_idx)
 	if (!task || !gr.text_kr || glyph_idx < 0 || glyph_idx >= font_kr_num)
 		return;
 	xx = (task->scroll_x >> 3) + x + task->win_left;
-	yy = (task->scroll_y >> 3) + y + task->win_top;
+	yy = task->scroll_y / FONT_HEIGHT + y + task->win_top;
 	if (xx < 0 || xx >= TEXT_COLS || xx < task->win_left || xx > task->win_right)
 		return;
 	if (yy < 0 || yy >= TEXT_ROWS || yy < task->win_top || yy > task->win_bottom)
